@@ -1,0 +1,87 @@
+Struktur Database (narasi tabel utama)
+Database: ppdbonline
+1.	Tabel Calon_Siswa
+o	nomor_pendaftaran (unik, otomatis dibuat)
+o	nama_lengkap
+o	jenis_kelamin
+o	nisn
+o	asal_sekolah
+o	alamat, no_hp
+o	jalur_pendaftaran (akademik / non-akademik / afirmasi)
+o	rata_rata_rapor (khusus akademik)
+o	is_disabilitas (khusus afirmasi)
+o	jarak_rumah (khusus afirmasi)
+o	status (menunggu / diterima / ditolak)
+2.	Tabel Dokumen
+o	id_dokumen
+o	nomor_pendaftaran
+o	jenis_dokumen (rapor, sertifikat lomba, KIP, foto, KK, akta lahir)
+o	file_path
+o	status_verifikasi
+3.	Tabel Prestasi
+o	id_prestasi
+o	nomor_pendaftaran
+o	jenis (akademik / non-akademik)
+o	nama_prestasi
+o	tingkat (kabupaten/provinsi/nasional)
+o	juara (1,2,3)
+o	skor_prestasi
+4.	Tabel Seleksi
+o	id_seleksi
+o	nomor_pendaftaran
+o	skor_total
+o	ranking
+o	hasil (diterima / ditolak / cadangan)
+5.	Tabel Kuota
+o	id_kuota
+o	tahun
+o	jalur (akademik / non-akademik / afirmasi)
+o	jumlah_kuota
+________________________________________
+🖥️ Halaman Frontend (untuk Calon Siswa)
+1.	Beranda
+o	Informasi umum PPDB (jadwal, persyaratan, jalur pendaftaran, kuota).
+o	Tombol → “Daftar Sekarang” dan “Cek Pengumuman”.
+2.	Form Pendaftaran
+o	Input biodata (nama, nisn, asal sekolah, alamat, no hp).
+o	Pilih jalur:
+	Prestasi Akademik → input rata-rata rapor.
+	Prestasi Non-Akademik → input data lomba (nama, tingkat, juara).
+	Afirmasi → unggah bukti KIP.
+o	Upload dokumen wajib.
+o	Submit → generate Nomor Pendaftaran.
+3.	Halaman Status
+o	Pendaftar bisa login (atau input nomor pendaftaran) untuk melihat status: menunggu, diterima, atau ditolak.
+4.	Halaman Pengumuman
+o	Form input Nomor Pendaftaran + tanggal lahir.
+o	Output: nama, jalur pendaftaran, status (diterima/ditolak).
+o	Jika diterima → tampil instruksi daftar ulang.
+o	Jika ditolak → tampil alasan singkat (misalnya: nilai kurang, kuota penuh).
+________________________________________
+🛠️ Halaman Backend (untuk Admin)
+1.	Dashboard
+o	Statistik jumlah pendaftar per jalur.
+o	Jumlah yang sudah diverifikasi, diterima, ditolak.
+2.	Manajemen Pendaftar
+o	Daftar semua pendaftar.
+o	Fitur filter berdasarkan jalur / status.
+o	Klik nama → lihat detail biodata & dokumen.
+o	Tombol aksi: Terima, Tolak, atau Cadangan.
+3.	Verifikasi Dokumen
+o	Admin dapat memeriksa dokumen unggahan.
+o	Tandai dokumen valid atau tidak valid.
+4.	Pengaturan Kuota
+o	Admin menentukan kuota per jalur (misal: Akademik 40, Non-Akademik 20, Afirmasi 10).
+5.	Jurnal Ranking
+o	Sistem menghitung skor otomatis:
+	Akademik = rata-rata rapor.
+	Non-akademik = bobot prestasi (mis. Juara 1 Nasional > Juara 1 Kabupaten).
+	Afirmasi = validasi KIP (skor standar).
+o	Urutan ranking ditampilkan berdasarkan skor tertinggi → disimpan ke jurnal.
+o	Admin bisa unduh jurnal dalam bentuk Excel/PDF.
+6.	Hasil Seleksi
+o	Setelah ranking dihitung, admin klik “Tetapkan Hasil”.
+o	Sistem otomatis menandai diterima sesuai kuota per jalur.
+7.	Pengumuman
+o	Admin mengaktifkan tombol publikasi → pengumuman bisa dicek oleh siswa via frontend.
+
